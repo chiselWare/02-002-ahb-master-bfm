@@ -1,14 +1,16 @@
-// SPDX-FileCopyrightText: <COPYRIGHT HOLDER>
+// SPDX-FileCopyrightText: 2026 Rocksavage
 // SPDX-License-Identifier: Apache-2.0
 
 package org.chiselware.cores.o02.t002.ahbmasterbfm
 
 import chisel3._
 
-/** AhbMasterBfmTb is a simple test bench wrapper to hold a single instance of AhbMasterBfm.
+/** AhbMasterBfmTb is a simple test bench wrapper to hold a single instance of
+  * AhbMasterBfm.
   *
   * @param p
-  *   A customization of default parameters contained in AhbMasterBfmParams case class.
+  *   A customization of default parameters contained in AhbMasterBfmParams case
+  *   class.
   */
 
 class AhbMasterBfmTb(p: AhbMasterBfmParams) extends Module {

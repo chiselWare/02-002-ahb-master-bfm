@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: <COPYRIGHT HOLDER>
+// SPDX-FileCopyrightText: 2026 Rocksavage
 // SPDX-License-Identifier: Apache-2.0
 
 package org.chiselware.cores.o02.t002.ahbmasterbfm
@@ -23,7 +23,8 @@ object FormalTest extends Tag("FormalTest")
   *
   * Runs across all simConfigMap entries — one property set, all configs
   */
-class AhbMasterBfmFormalTest extends AnyFlatSpec with ChiselScalatestTester with Formal {
+class AhbMasterBfmFormalTest extends AnyFlatSpec with ChiselScalatestTester
+    with Formal {
 
   val bound = BoundedCheck(10)
 
@@ -35,7 +36,9 @@ class AhbMasterBfmFormalTest extends AnyFlatSpec with ChiselScalatestTester with
         new AhbMasterBfmFormalTb(config),
         Seq(
           bound,
-          TargetDirAnnotation(s"modules/ahbmasterbfm/generated/formal/$configName")
+          TargetDirAnnotation(
+            s"modules/ahbmasterbfm/generated/formal/$configName"
+          )
         )
       )
     }

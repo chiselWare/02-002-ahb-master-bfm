@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: <COPYRIGHT HOLDER>
+// SPDX-FileCopyrightText: 2026 Rocksavage
 // SPDX-License-Identifier: Apache-2.0
 
 package org.chiselware.cores.o02.t002.ahbmasterbfm
@@ -11,7 +11,8 @@ import org.scalatest.matchers.should.Matchers
 
 import java.io.File
 
-class AhbMasterBfmTest extends AnyFlatSpec with Matchers with ChiselScalatestTester {
+class AhbMasterBfmTest extends AnyFlatSpec with Matchers
+    with ChiselScalatestTester {
 
   // Execute the main test for each configuration
   for ((configName, config) <- AhbMasterBfmParams.simConfigMap) {

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: <COPYRIGHT HOLDER>
+// SPDX-FileCopyrightText: 2026 Rocksavage
 // SPDX-License-Identifier: Apache-2.0
 
 package org.chiselware.cores.o02.t002.ahbmasterbfm
@@ -9,8 +9,8 @@ import chiseltest.formal._
 /** Formal testbench for AhbMasterBfm.
   *
   * chiselWare formal testbench pattern: properties live here, not in production
-  * RTL. Analogous to AhbMasterBfmTb for simulation. See the chiselWare Developer's Guide
-  * for a full explanation of the methodology.
+  * RTL. Analogous to AhbMasterBfmTb for simulation. See the chiselWare
+  * Developer's Guide for a full explanation of the methodology.
   *
   * Temporal primitives available via `import chiseltest.formal._`: past(sig) —
   * value of sig one cycle ago (SVA: $past) rose(sig) — true when sig

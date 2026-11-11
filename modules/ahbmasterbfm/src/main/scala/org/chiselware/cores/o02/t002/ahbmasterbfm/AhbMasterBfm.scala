@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: <COPYRIGHT HOLDER>
+// SPDX-FileCopyrightText: 2026 Rocksavage
 // SPDX-License-Identifier: Apache-2.0
 
 package org.chiselware.cores.o02.t002.ahbmasterbfm
@@ -9,7 +9,8 @@ import org.chiselware.ipf.{ IpfJsonFile, ParamCli }
 import org.chiselware.syn.{ RunScriptFile, StaTclFile, YosysTclFile }
 
 object AhbMasterBfm {
-  def apply(params: AhbMasterBfmParams): AhbMasterBfm = Module(new AhbMasterBfm(params))
+  def apply(params: AhbMasterBfmParams)
+      : AhbMasterBfm = Module(new AhbMasterBfm(params))
 }
 
 /** A D-Flip-Flop with asynchronous reset
