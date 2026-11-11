@@ -1,4 +1,4 @@
-Copyright © 2026 Abdelrahman Salem, Zahwa Fatima, Nessma Mohdy, and Hashir Naved
+Copyright © 2026 Rocksavage
 
 
 Apache License
