@@ -1,4 +1,17 @@
 # Changelog
+## [Unreleased]
+
+### Changed
+- Begin adapting the chiselWare DFF template into the AHB-Lite master BFM.
+- Rename the module directory to `modules/ahbmasterbfm` and move Scala sources into the `o02/t002/ahbmasterbfm` directory structure.
+- Update the Makefile and sbt configuration for organization `02`, team `002`, and core `AhbMasterBfm`.
+- Update the README with the BFM project description, team, development setup, and implementation status.
+
+### Notes
+- The BFM's initial development version is `0.1.0`.
+- Earlier entries below describe the inherited DFF template.
+- BFM implementation and verification are still in progress.
+
 ## [0.8.5] - 2026-10-07
 ### Added
 - build.sbt to allow images in Scaladoc pages

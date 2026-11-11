@@ -1,67 +1,111 @@
-# Dff
+# AHB-Lite Master BFM
 
-A D-flip-flop.
+An AHB-Lite master Bus Functional Model (BFM) developed in Chisel.
 
 ## Description
 
-The Dff is a parameterized D-flip-flop. This is a toy example that can be used as a template for serious designs.
+This project is intended to provide an AHB-Lite master BFM for stimulating
+and verifying AHB-Lite designs.
+
+The repository was provisioned from the chiselWare DFF template.
+Customization is in progress; the supplied DFF implementation and tests
+are being adapted into the AHB-Lite master BFM.
+
+Implemented features and verified behavior will be documented as
+development progresses.
+
+## Project Identification
+
+| Item | Value |
+| --- | --- |
+| Organization ID | `02` |
+| Team ID | `002` |
+| Repository | `02-002-ahb-master-bfm` |
+| Internal module name | `ahbmasterbfm` |
+| Core class name | `AhbMasterBfm` |
+| Scala package | `org.chiselware.cores.o02.t002.ahbmasterbfm` |
+| Development version | `0.1.0` |
 
 ## Getting Started
 
-It is recommended that the user reads the Dff Users Guide which can be found in the ```.modules/dff/docs/user-guide``` directory.
+### Development Environment
 
-### Dependencies
-The core is dependent on the chiselWare Standard Software Environment that is described in the chiselWare Standard and chiselWare Developers Guide that can be found on the [chiselWare GitHub page](https://github.com/chiselWare)
+Development uses the chiselWare Standard Software Environment (SSE).
 
-### Installation
+The repository includes a `.devcontainer` configuration for VS Code.
+With Docker running and the Microsoft Dev Containers extension installed,
+open the repository and select:
 
-There are no special installation requirements. The code can be cloned in any
-directory for standalone use.
+`Dev Containers: Reopen in Container`
 
+The project root is mounted at `/workspace` inside the container.
 
-### Generating Verilog RTL
+The current configuration uses:
 
-To generate example configurations of SystemVerilog RTL, a helper app can be found in the main class file (Dff.scala) and executed as follows:
+`ghcr.io/chiselware/dev-full:0.8.0`
 
+See the chiselWare Standard and Developers Guide in the
+[chiselWare DevKit](https://github.com/chiselWare/devkit).
+
+### Source and Documentation
+
+The core's files are located under:
+
+- Hardware: `modules/ahbmasterbfm/src/main/scala/`
+- Tests: `modules/ahbmasterbfm/src/test/scala/`
+- User-guide sources: `modules/ahbmasterbfm/docs/user-guide/`
+- Generated artifacts: `modules/ahbmasterbfm/generated/`
+
+A link to the generated user-guide PDF will be added once its filename
+and output location are finalized.
+
+### Build and Test Commands
+
+Run commands from the repository root inside the SSE.
+
+List the available Makefile targets:
+
+```bash
+make list
 ```
-$ sbt
-sbt:chiselware>
-sbt:chiselware> project core
-sbt:chiselware-core-dff> run
+
+After the template customizations are complete, generate the configured
+SystemVerilog designs with:
+
+```bash
+sbt "project core" "runMain org.chiselware.cores.o02.t002.ahbmasterbfm.Main"
 ```
 
-The RTL will be generated in the ```./modules/dff/generated``` directory.
+Run the core's test suites with:
 
-### Running a Simulation  
-
-Multiple options are available for running simulations:
-
-* iVerilog (open-source Verilog simulator)
-* VCS (commercial simulator from Synopsys)
-* Verilator (open source compiled Verilog simulator) 
-
-An exhaustive constrained-random verilog test is included and can be executed as follows:
-
-```
-$ sbt
-sbt:chiselware>
-sbt:chiselware> project core
-sbt:chiselware-core-dff> test
+```bash
+sbt "project core" test
 ```
 
-### Synthesis
+The supplied simulation tests select Verilator. Test coverage and
+verification results will be documented as the BFM is implemented.
 
-Dff is a DFT-clean, fully synthesizable core. 
+### Synthesis and Timing Analysis
 
-A ```.sdc``` file is generated together with the RTL code for each configuration in the ```./modules/dff/generated/synTestCases/ directory.```  Synthesis scripts for the synthesis tool Yosys and timing analysis scripts for the OpenSTA static timing analysis tool are included in the same directory and can be easily ported to commercial synthesis tools.
+The template includes generation of SDC timing constraints, Yosys
+synthesis scripts, and OpenSTA timing-analysis scripts.
 
-Included also is the Nangate 45nm technology library to allow users to run included synthesis regressions out-of-the-box and later change to their technology library of choice.
+The inherited configurations and constraints must be reviewed and
+adapted for the BFM. No BFM area, timing, DFT, or synthesis results are
+claimed at this stage.
 
-## Authors
+## Project Team
 
-Warren Savage [@twsavage59]
+- Abdelrahman Salem
+- Hashir Naved
+- Nessma Mohdy
+- Zahwa Fatima
 
+## Template Attribution
+
+Based on the chiselWare DFF template by Warren Savage
+([@twsavage59](https://github.com/twsavage59)).
 
 ## License
 
-See the [LICENSE.MD](LICENSE.MD)
+See [LICENSE.MD](LICENSE.MD).

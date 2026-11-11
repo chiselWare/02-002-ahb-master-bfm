@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: <COPYRIGHT HOLDER>
 // SPDX-License-Identifier: Apache-2.0
 
-package org.chiselware.cores.o00.t000.dff
+package org.chiselware.cores.o02.t002.ahbmasterbfm
 
 import chiseltest._
 import chiseltest.formal._
@@ -17,25 +17,25 @@ import org.scalatest.flatspec.AnyFlatSpec
   */
 object FormalTest extends Tag("FormalTest")
 
-/** Formal test spec for Dff.
+/** Formal test spec for AhbMasterBfm.
   *
   * BoundedCheck(k): BMC for k cycles after reset. Increase for deeper cores.
   *
   * Runs across all simConfigMap entries — one property set, all configs
   */
-class DffFormalTest extends AnyFlatSpec with ChiselScalatestTester with Formal {
+class AhbMasterBfmFormalTest extends AnyFlatSpec with ChiselScalatestTester with Formal {
 
   val bound = BoundedCheck(10)
 
-  behavior of "Dff formal"
+  behavior of "AhbMasterBfm formal"
 
-  for ((configName, config) <- DffParams.simConfigMap) {
+  for ((configName, config) <- AhbMasterBfmParams.simConfigMap) {
     it should s"pass all formal properties ($configName)" taggedAs FormalTest in {
       verify(
-        new DffFormalTb(config),
+        new AhbMasterBfmFormalTb(config),
         Seq(
           bound,
-          TargetDirAnnotation(s"modules/dff/generated/formal/$configName")
+          TargetDirAnnotation(s"modules/ahbmasterbfm/generated/formal/$configName")
         )
       )
     }

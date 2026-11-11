@@ -1,4 +1,4 @@
-Copyright © `[year]` `[Your Name or Organization]`
+Copyright © 2026 Abdelrahman Salem, Zahwa Fatima, Nessma Mohdy, and Hashir Naved
 
 
 Apache License

@@ -1,25 +1,25 @@
 // SPDX-FileCopyrightText: <COPYRIGHT HOLDER>
 // SPDX-License-Identifier: Apache-2.0
 
-package org.chiselware.cores.o00.t000.dff
+package org.chiselware.cores.o02.t002.ahbmasterbfm
 
 import _root_.circt.stage.ChiselStage
 import chisel3._
 import org.chiselware.ipf.{ IpfJsonFile, ParamCli }
 import org.chiselware.syn.{ RunScriptFile, StaTclFile, YosysTclFile }
 
-object Dff {
-  def apply(params: DffParams): Dff = Module(new Dff(params))
+object AhbMasterBfm {
+  def apply(params: AhbMasterBfmParams): AhbMasterBfm = Module(new AhbMasterBfm(params))
 }
 
 /** A D-Flip-Flop with asynchronous reset
   *
-  * <img src="Dff-blockdiagram.png" />
+  * <img src="AhbMasterBfm-blockdiagram.png" />
   *
   * @constructor
-  *   create a new Dff
+  *   create a new AhbMasterBfm
   * @param width
-  *   defines the data width of the Dff
+  *   defines the data width of the AhbMasterBfm
   * @author
   *   Warren Savage
   * @todo
@@ -28,7 +28,7 @@ object Dff {
   *   [[http://www.yourcompany.com]] for more information.
   */
 
-class Dff(p: DffParams) extends Module {
+class AhbMasterBfm(p: AhbMasterBfmParams) extends Module {
   val io = IO(new Bundle {
     val d = Input(UInt(p.width.W))
     val q = Output(UInt(p.width.W))
@@ -48,9 +48,9 @@ class Dff(p: DffParams) extends Module {
   * part of the regression framework.
   */
 object Main extends App {
-  val coreDir = s"modules/${DffParams.MainClassName.toLowerCase()}"
+  val coreDir = s"modules/${AhbMasterBfmParams.MainClassName.toLowerCase()}"
 
-  DffParams.synConfigMap.foreach { case (configName, configParams) =>
+  AhbMasterBfmParams.synConfigMap.foreach { case (configName, configParams) =>
     val myOpts = Array(
       "--lowering-options=disallowLocalVariables,disallowPackedArrays",
       "--disable-all-randomization",
@@ -61,7 +61,7 @@ object Main extends App {
     println()
     println(s"Generating Verilog for config: $configName")
     ChiselStage.emitSystemVerilog(
-      gen = new Dff(p = configParams),
+      gen = new AhbMasterBfm(p = configParams),
       firtoolOpts = myOpts
     )
 
@@ -71,16 +71,16 @@ object Main extends App {
       sdcFilePath = s"${coreDir}/generated/synTestCases/$configName"
     )
     YosysTclFile.create(
-      mainClassName = DffParams.MainClassName,
+      mainClassName = AhbMasterBfmParams.MainClassName,
       synTestDir = s"${coreDir}/generated/synTestCases/$configName"
     )
     StaTclFile.create(
-      mainClassName = DffParams.MainClassName,
+      mainClassName = AhbMasterBfmParams.MainClassName,
       synTestDir = s"${coreDir}/generated/synTestCases/$configName"
     )
     RunScriptFile.create(
-      mainClassName = DffParams.MainClassName,
-      configs = DffParams.synConfigs,
+      mainClassName = AhbMasterBfmParams.MainClassName,
+      configs = AhbMasterBfmParams.synConfigs,
       runDir = s"${coreDir}/generated/synTestCases"
     )
   }
@@ -96,15 +96,15 @@ object Main extends App {
   *
   * This is executed by the following SBT command line:
   *
-  * sbt "project core" "runMain org.chiselware.cores.o00.t000.dff.GenVerWithParamCli -- --params='(width=8)'"
+  * sbt "project core" "runMain org.chiselware.cores.o02.t002.ahbmasterbfm.GenVerWithParamCli -- --params='(width=8)'"
   * ```
   */
 object GenVerWithParamCli extends App {
   val p = ParamCli.parseParams(args)
-  val params = DffParams.fromMap(p)
+  val params = AhbMasterBfmParams.fromMap(p)
 
   ChiselStage.emitSystemVerilog(
-    new Dff(params),
+    new AhbMasterBfm(params),
     firtoolOpts = Array(
       "--lowering-options=disallowLocalVariables,disallowPackedArrays",
       "--disable-all-randomization",
@@ -121,7 +121,7 @@ object GenVerWithParamCli extends App {
 
   IpfJsonFile.create(
     p = IpfParamsMap.params,
-    jsonFilePath = s".ipf/${DffParams.MainClassName}.json"
+    jsonFilePath = s".ipf/${AhbMasterBfmParams.MainClassName}.json"
   )
 
 }

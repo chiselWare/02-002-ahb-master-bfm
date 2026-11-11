@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: <COPYRIGHT HOLDER>
 // SPDX-License-Identifier: Apache-2.0
 
-package org.chiselware.cores.o00.t000.dff
+package org.chiselware.cores.o02.t002.ahbmasterbfm
 
 import chisel3._
 import chiseltest._
@@ -11,10 +11,10 @@ import org.scalatest.matchers.should.Matchers
 
 import java.io.File
 
-class DffTest extends AnyFlatSpec with Matchers with ChiselScalatestTester {
+class AhbMasterBfmTest extends AnyFlatSpec with Matchers with ChiselScalatestTester {
 
   // Execute the main test for each configuration
-  for ((configName, config) <- DffParams.simConfigMap) {
+  for ((configName, config) <- AhbMasterBfmParams.simConfigMap) {
     main(configName = configName, p = config)
   }
 
@@ -25,7 +25,7 @@ class DffTest extends AnyFlatSpec with Matchers with ChiselScalatestTester {
   behavior of "Configuration assertions"
   it should "throw an assertion when dataWidth parameter is less than 1" in {
     val widthErr = assertThrows[IllegalArgumentException] {
-      DffParams(
+      AhbMasterBfmParams(
         width = 0
       )
     }
@@ -34,10 +34,10 @@ class DffTest extends AnyFlatSpec with Matchers with ChiselScalatestTester {
   /** Main test function executes one complete test for one configuration */
   def main(
       configName: String,
-      p: DffParams
+      p: AhbMasterBfmParams
     ): Unit = {
 
-    behavior of s"Dff directed tests (config: $configName)"
+    behavior of s"AhbMasterBfm directed tests (config: $configName)"
 
     val backendAnnotations = Seq(
       // WriteVcdAnnotation,
@@ -45,11 +45,11 @@ class DffTest extends AnyFlatSpec with Matchers with ChiselScalatestTester {
       VerilatorBackendAnnotation,
       // IcarusBackendAnnotation,
       // VcsBackendAnnotation,
-      TargetDirAnnotation("modules/dff/generated")
+      TargetDirAnnotation("modules/ahbmasterbfm/generated")
     )
 
     it should "perform these tests successfully " in {
-      test(new DffTb(p))
+      test(new AhbMasterBfmTb(p))
         .withAnnotations(annotationSeq = backendAnnotations) { dut =>
           dut.clock.setTimeout(0)
           // Initialize the inputs

@@ -1,15 +1,15 @@
 // SPDX-FileCopyrightText: <COPYRIGHT HOLDER>
 // SPDX-License-Identifier: Apache-2.0
 
-package org.chiselware.cores.o00.t000.dff
+package org.chiselware.cores.o02.t002.ahbmasterbfm
 
 import chisel3._
 import chiseltest.formal._
 
-/** Formal testbench for Dff.
+/** Formal testbench for AhbMasterBfm.
   *
   * chiselWare formal testbench pattern: properties live here, not in production
-  * RTL. Analogous to DffTb for simulation. See the chiselWare Developer's Guide
+  * RTL. Analogous to AhbMasterBfmTb for simulation. See the chiselWare Developer's Guide
   * for a full explanation of the methodology.
   *
   * Temporal primitives available via `import chiseltest.formal._`: past(sig) —
@@ -24,9 +24,9 @@ import chiseltest.formal._
   * CWS named parameter rule does not apply to these three.
   *
   * @param p
-  *   DffParams — same parameterization as the DUT
+  *   AhbMasterBfmParams — same parameterization as the DUT
   */
-class DffFormalTb(p: DffParams) extends Module {
+class AhbMasterBfmFormalTb(p: AhbMasterBfmParams) extends Module {
 
   /** Wrapper IO — formal tool drives these as free variables. Required: FIRRTL
     * rejects undriven (VOID) DUT inputs.
@@ -36,7 +36,7 @@ class DffFormalTb(p: DffParams) extends Module {
     val enable = Input(Bool())
   })
 
-  val dut = Module(new Dff(p))
+  val dut = Module(new AhbMasterBfm(p))
   dut.io.d := io.d
   dut.io.enable := io.enable
 
