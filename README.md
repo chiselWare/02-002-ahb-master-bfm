@@ -56,8 +56,9 @@ The core's files are located under:
 - User-guide sources: `modules/ahbmasterbfm/docs/user-guide/`
 - Generated artifacts: `modules/ahbmasterbfm/generated/`
 
-A link to the generated user-guide PDF will be added once its filename
-and output location are finalized.
+[Inherited DFF template user guide](modules/ahbmasterbfm/docs/user-guide/Dff.pdf).
+
+This PDF describes the inherited DFF example. The AHB-Lite master BFM user guide is still under development.
 
 ### Build and Test Commands
 
