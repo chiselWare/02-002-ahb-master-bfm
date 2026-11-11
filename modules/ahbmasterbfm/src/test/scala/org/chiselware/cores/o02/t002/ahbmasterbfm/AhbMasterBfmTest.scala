@@ -24,7 +24,7 @@ class AhbMasterBfmTest extends AnyFlatSpec with Matchers
 
   // Test that illegal configuration combinations are caught
   behavior of "Configuration assertions"
-  it should "throw an assertion when dataWidth parameter is less than 1" in {
+  it should "throw an assertion when width parameter is less than 1" in {
     val widthErr = assertThrows[IllegalArgumentException] {
       AhbMasterBfmParams(
         width = 0

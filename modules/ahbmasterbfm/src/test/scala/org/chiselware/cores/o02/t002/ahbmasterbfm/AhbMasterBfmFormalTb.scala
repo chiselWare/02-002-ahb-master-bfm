@@ -36,7 +36,7 @@ class AhbMasterBfmFormalTb(p: AhbMasterBfmParams) extends Module {
     val enable = Input(Bool())
   })
 
-  val dut = Module(new AhbMasterBfm(p))
+  val dut = AhbMasterBfm(p)
   dut.io.d := io.d
   dut.io.enable := io.enable
 
