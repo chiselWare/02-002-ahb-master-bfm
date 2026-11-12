@@ -95,6 +95,26 @@ The inherited configurations and constraints must be reviewed and
 adapted for the BFM. No BFM area, timing, DFT, or synthesis results are
 claimed at this stage.
 
+## Simulation BFM Status
+
+The simulation-only Scala driver currently supports aligned, full-width
+SINGLE reads and writes, wait-state handling, error-response reporting,
+and bounded timeouts.
+
+Twenty tests pass against dedicated test fixtures, covering transactions,
+parameter and argument validation, timeouts, and signal stability during
+stalls. Formatting and lint checks also pass.
+
+A scoped Scoverage run measured 98.98% statement coverage and 100% branch
+coverage for the driver, bus bundle, response class, and driver parameters.
+The inherited DFF source files were excluded from that measurement.
+These results do not represent crossbar coverage or full AHB-Lite
+protocol compliance.
+
+Burst support and integration with the crossbar remain pending.
+The existing hardware generators and formal tests still belong to the
+inherited DFF example.
+
 ## Project Team
 
 - Abdelrahman Salem
