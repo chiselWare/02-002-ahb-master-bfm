@@ -113,8 +113,9 @@ protocol compliance.
 
 INCR4 burst support is implemented and tested. Other burst types and
 integration with the crossbar remain pending.
-The existing hardware generators and formal tests still belong to the
-inherited DFF example.
+The existing hardware generators still belong to the inherited DFF
+example. The inherited DFF formal tests have been removed; no formal
+verification results are claimed for the simulation BFM.
 
 ## Project Team
 
