@@ -1,92 +1,42 @@
-% chktex-file 44
+% SPDX-FileCopyrightText: 2026 Rocksavage
+% SPDX-License-Identifier: Apache-2.0
+
 \section{Synthesis}
 
+\subsection{Applicability}
+The BFM drivers are Scala software executed by ChiselTest on a computer.
+They are not synthesizable hardware and are not intended for placement
+on the FPGA.
+
+The hardware fixtures used by the tests are simulation infrastructure.
+Synthesizing such a fixture would not synthesize the Scala driver.
+
 \subsection{Area}
+No FPGA utilization, mapped cell area, or gate-count results are claimed
+for the simulation driver. The inherited DFF area values have been
+removed from this guide because they do not characterize the BFM.
 
-The \textbf{Dff} has been tested in a number of configurations and the
-following results should be representative of what a user should see in their
-own technology.
+\subsection{Clock and Timing Constraints}
+Functional driver tests advance the connected fixture clock in cycles.
+They do not establish a hardware maximum operating frequency.
 
-\renewcommand*{\arraystretch}{1.4}
-\begin{longtable}[H]{
-    | p{0.20\textwidth}
-    | p{0.15\textwidth}
-    | p{0.15\textwidth}
-    | p{0.15\textwidth}
-    | p{0.15\textwidth} |
-  }
-  \hline
-  \textbf{Config Name} &
-  \textbf{width}       &
-  \textbf{Gates}         \\ \hline \hline
+The inherited DFF generator uses a 5~ns clock constraint. This is an
+example hardware timing target, not a BFM requirement or a verified
+crossbar/FPGA operating frequency.
 
-  small\_1             &
-  1                    &
-  8                      \\ \hline
+\subsection{SDC Files}
+The Scala driver itself requires no SDC file.
+Constraints for the eventual crossbar and FPGA demonstration belong
+to those hardware implementations.
 
-  meduium\_64          &
-  64                   &
-  597                    \\ \hline
+Generated files under the inherited
+\texttt{generated/synTestCases} flow still describe the retained DFF
+example. They must not be presented as driver synthesis evidence.
 
-  large\_128           &
-  128                  &
-  1194                   \\ \hline
+\subsection{Regression Integration}
+The repository retains the template's hardware-oriented Makefile
+targets. Their applicability to a simulation-only deliverable must be
+resolved before claiming a complete BFM release regression.
 
-  \caption{Synthesis results}\label{table:area}
-\end{longtable}
-
-\subsection{SDC File}
-An \texttt{.sdc} file is generated to provide synthesis and static timing
-analysis tools guidance for synthesis.
-
-The \texttt{Dff.sdc} file can be found in the test case directory as follows: \\
-\texttt{./modules/dff/generated/synTestCases/<test case name>/dff.sdc}
-
-\subsection{Timing}
-
-The following timing was extracted using the generated~.sdc files with the
-open-source Nangate 45nm library.
-
-\renewcommand*{\arraystretch}{1.4}
-\begin{longtable}[H]{
-    | p{0.20\textwidth}
-    | p{0.08\textwidth}
-    | p{0.12\textwidth}
-    | p{0.13\textwidth}
-    | p{0.15\textwidth}
-    | p{0.15\textwidth} |
-  }
-  \hline
-  \textbf{Config Name}  &
-  \textbf{Period}       &
-  \textbf{Duty Cycle}   &
-  \textbf{Input Delay}  &
-  \textbf{Output Delay} &
-  \textbf{Slack}          \\ \hline \hline
-
-  small\_1              &
-  5ns                   &
-  50\%                  &
-  20\%                  &
-  20\%                  &
-  3.88 (MET)              \\ \hline
-
-  medium\_64            &
-  5ns                   &
-  50\%                  &
-  20\%                  &
-  20\%                  &
-  3.77 (MET)              \\ \hline
-
-  large\_128            &
-  5ns                   &
-  50\%                  &
-  20\%                  &
-  20\%                  &
-  3.63 (MET)              \\ \hline
-
-  \caption{Static Timing Analysis results}\label{table:timing}
-\end{longtable}
-
-\subsection{Multicycle Paths}
-None.
+No complete BFM \texttt{make all} pass, certification, or BFM-specific
+formal proof is claimed by this guide.
