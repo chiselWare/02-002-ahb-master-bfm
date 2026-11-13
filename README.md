@@ -117,6 +117,32 @@ The existing hardware generators still belong to the inherited DFF
 example. The inherited DFF formal tests have been removed; no formal
 verification results are claimed for the simulation BFM.
 
+## Running the BFM Regression
+
+From the repository root inside the development container, run:
+
+```bash
+bash scripts/regress-bfm.sh
+```
+
+The script checks Scala formatting and lint, runs the five BFM simulation
+suites with scoped code coverage, and builds the user-guide PDF.
+
+Logs are written to:
+
+```text
+modules/ahbmasterbfm/generated/bfm-regression/
+```
+
+The HTML coverage report is available at:
+
+```text
+modules/ahbmasterbfm/generated/scalaCoverage/scoverage-report/index.html
+```
+
+This regression covers the simulation BFM and its dedicated fixtures.
+It does not verify the crossbar or run synthesis and IP Factory packaging.
+
 ## Project Team
 
 - Abdelrahman Salem
