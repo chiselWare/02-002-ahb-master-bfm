@@ -1,4 +1,4 @@
-Copyright © `[2026]` `[Rocksavage Technology, Inc.]`
+Copyright © 2026 Rocksavage Technology, Inc.
 
 
 Apache License
