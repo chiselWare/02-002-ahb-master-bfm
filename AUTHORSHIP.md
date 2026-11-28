@@ -1,7 +1,10 @@
 # Authorship
 
 ## Contributors
-- <Name> <email> -- original author
+
+- Abdelrahman Salem — developed and tested the AHB-Lite master BFM,
+  adapted the chiselWare template, and prepared the user guide and
+  regression script.
 
 ## Incorporated Third-Party Code
 None. All code in this Core is original work.
