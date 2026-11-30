@@ -16,7 +16,7 @@ class AhbMasterBfmBurstSafetyTest extends AnyFlatSpec
 
     it should "reject invalid requests without accepting any addresses" in {
       test(
-        new AhbMasterBfmBurstHarness(
+        new AhbMasterBfmResponder(
           p = p,
           waitCycles = 0,
           errorIndex = -1
@@ -103,7 +103,7 @@ class AhbMasterBfmBurstSafetyTest extends AnyFlatSpec
       it should
         "terminate reads and writes and permit a later SINGLE transfer" in {
           test(
-            new AhbMasterBfmBurstHarness(
+            new AhbMasterBfmResponder(
               p = p,
               waitCycles = 2,
               errorIndex = errorBeat

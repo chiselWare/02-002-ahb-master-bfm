@@ -3,6 +3,11 @@
 
 ### Added
 - Initial development version of the AHB-Lite master BFM project.
+- Shared `AhbMasterBfmResponder` test fixture, replacing the separate SINGLE and burst harnesses.
+- Transaction-level reference model (`AhbMasterBfmReferenceModel`) and in-order scoreboard (`AhbMasterBfmScoreboard`).
+- `AhbMasterBfmChecker`, which runs driver operations through the model and scoreboard.
+- Passive bus monitor (`AhbMasterBfmMonitor`). The checker compares bus beats with the model and the driver's responses with the bus.
+- Reference-model, scoreboard, checker, and monitor test suites, including seeded random traffic; the BFM regression now runs 131 tests in nine suites.
 
 ### Changed
 - Begin adapting the chiselWare DFF template into the AHB-Lite master BFM.
