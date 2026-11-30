@@ -101,9 +101,11 @@ The simulation-only Scala driver currently supports aligned, full-width
 SINGLE and INCR4 reads and writes, wait-state handling, error-response reporting,
 and bounded timeouts.
 
-Forty-six tests pass against dedicated test fixtures, covering transactions,
-parameter and argument validation, timeouts, and signal stability during
-stalls. Formatting and lint checks also pass.
+One hundred thirty-one tests pass against dedicated test fixtures, covering
+transactions, parameter and argument validation, timeouts, and signal
+stability during stalls. A checker uses a passive bus monitor to compare
+every bus beat against a transaction-level reference model through a
+scoreboard, including seeded random traffic. Formatting and lint checks also pass.
 
 A scoped Scoverage run measured 99.46% statement coverage and 100% branch
 coverage for the driver, bus bundle, response class, and driver parameters.

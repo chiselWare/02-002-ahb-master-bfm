@@ -33,7 +33,7 @@ sbt \
   'set coverageExcludedFiles := ".*AhbMasterBfm;.*AhbMasterBfmParams"' \
   clean \
   coverage \
-  "testOnly *AhbMasterBfmDriverTest *AhbMasterBfmDriverSafetyTest *AhbMasterBfmStabilityTest *AhbMasterBfmBurstTest *AhbMasterBfmBurstSafetyTest" \
+  "testOnly *AhbMasterBfmDriverTest *AhbMasterBfmDriverSafetyTest *AhbMasterBfmStabilityTest *AhbMasterBfmBurstTest *AhbMasterBfmBurstSafetyTest *AhbMasterBfmReferenceModelTest *AhbMasterBfmScoreboardTest *AhbMasterBfmCheckerTest *AhbMasterBfmMonitorTest" \
   coverageReport \
   2>&1 | tee "$report_dir/coverage.log"
 

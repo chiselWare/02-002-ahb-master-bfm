@@ -4,8 +4,8 @@
 \section{Simulation}
 
 \subsection{Verified Test Baseline}
-The November 12, 2026 scoped coverage run passed all 46 tests across
-five suites.
+The November 30, 2026 scoped coverage run passed all 131 tests across
+nine suites.
 
 \renewcommand{\arraystretch}{1.25}
 \begin{longtable}{|p{0.51\textwidth}|p{0.10\textwidth}|p{0.23\textwidth}|}
@@ -21,17 +21,29 @@ Address/control and write-data stability.\\ \hline
 Pipelined INCR4 traffic and second-beat write-error cancellation.\\ \hline
 \texttt{AhbMasterBfmBurstSafetyTest} & 14 &
 Invalid bursts, first/last-beat errors, and burst timeouts.\\ \hline
+\texttt{AhbMasterBfmReferenceModelTest} & 33 &
+Software-only checks of the reference model.\\ \hline
+\texttt{AhbMasterBfmScoreboardTest} & 12 &
+Software-only checks of the scoreboard.\\ \hline
+\texttt{AhbMasterBfmCheckerTest} & 32 &
+Model, bus monitor, and scoreboards against the responder, including seeded random traffic.\\ \hline
+\texttt{AhbMasterBfmMonitorTest} & 8 &
+Bus monitor recordings of SINGLE, INCR4, wait-state, and ERROR beats.\\ \hline
 \caption{Standalone BFM test suites}
 \end{longtable}
 
-The tests use Verilator and dedicated fixtures. A passing result does
-not establish crossbar correctness or exhaustive AHB-Lite compliance.
+The tests use Verilator and dedicated fixtures. The reference-model and
+scoreboard suites are software-only and simulate no hardware. The checker
+suite uses a passive bus monitor to compare every beat on the bus with the
+reference model, and the driver's reported responses with the bus,
+including 200 seeded random operations per configuration. A passing result
+does not establish crossbar correctness or exhaustive AHB-Lite compliance.
 
 \subsection{Running the Tests}
 From the repository root inside the development container:
 
 \begin{lstlisting}
-sbt "project core" "testOnly *AhbMasterBfmDriverTest *AhbMasterBfmDriverSafetyTest *AhbMasterBfmStabilityTest *AhbMasterBfmBurstTest *AhbMasterBfmBurstSafetyTest"
+sbt "project core" "testOnly *AhbMasterBfmDriverTest *AhbMasterBfmDriverSafetyTest *AhbMasterBfmStabilityTest *AhbMasterBfmBurstTest *AhbMasterBfmBurstSafetyTest *AhbMasterBfmReferenceModelTest *AhbMasterBfmScoreboardTest *AhbMasterBfmCheckerTest *AhbMasterBfmMonitorTest"
 \end{lstlisting}
 
 Formatting and project lint are checked with:
@@ -41,7 +53,7 @@ sbt "project core" "Test / scalafmt"
 make lint
 \end{lstlisting}
 
-The inherited DFF simulation suite is separate from the 46 BFM tests
+The inherited DFF simulation suite is separate from the 131 BFM tests
 listed above. The inherited DFF formal suite has been removed.
 
 \subsection{Measured Code Coverage}
