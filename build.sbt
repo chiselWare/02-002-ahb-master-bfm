@@ -1,8 +1,8 @@
 // -- Core Configuration ------------------------------------------------------
-val coreNameLc = "dff"
+val coreNameLc = "ahbmasterbfm"
 val coreVersion = "0.1.0"
-val orgId = "00"
-val teamId = "000"
+val orgId = "02"
+val teamId = "002"
 val chiselWareVersion = "0.8.0" // chiselWare platform version used (Maven)
 // -- End Core Configuration -- do not modify below this line ------------------
 

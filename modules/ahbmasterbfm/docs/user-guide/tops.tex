@@ -1,0 +1,104 @@
+% SPDX-FileCopyrightText: 2026 Rocksavage
+% SPDX-License-Identifier: Apache-2.0
+
+\section{Theory of Operations}
+
+\subsection{Architecture}
+The BFM is Scala simulation software using ChiselTest to drive and
+observe a hardware fixture. It is not an FPGA transaction generator.
+
+\begin{enumerate}[noitemsep]
+  \item A test calls a driver method.
+  \item The driver applies address, control, and data signals.
+  \item The fixture responds with ready, response, and read-data signals.
+  \item The driver advances the fixture's clock and returns the result.
+\end{enumerate}
+
+\texttt{AhbMasterBfmDriver} implements SINGLE operations.
+\texttt{AhbMasterBfmBurstDriver} extends it with INCR4 operations and
+inherits the SINGLE API.
+
+\subsection{SINGLE Transfers}
+A SINGLE operation presents NONSEQ with the requested address,
+direction, and full-width transfer size. After address acceptance,
+the driver presents IDLE because no following transfer is pipelined.
+
+The driver holds write data throughout the data phase and waits for
+completion. It samples read data and the error indication before the
+completion edge.
+
+\subsection{INCR4 Transfers}
+An INCR4 operation begins with NONSEQ and continues with three SEQ
+address phases. Addresses advance by \texttt{dataWidth/8} bytes.
+Each following address phase overlaps the preceding beat's data phase.
+The driver presents IDLE during the final data phase.
+
+Normal wait states hold pending address/control and write-data values
+stable. Tests monitor this behavior in the burst fixture.
+
+\subsection{Responses and Error Termination}
+A SINGLE operation returns \texttt{AhbMasterBfmResponse}.
+Its fields are:
+\begin{itemize}[noitemsep]
+  \item \texttt{data}: a BigInt containing sampled read data.
+  \item \texttt{error}: a Boolean indicating an ERROR response.
+\end{itemize}
+Read data is meaningful only for a successful read.
+
+Burst operations return a Vector of responses in beat order.
+A successful INCR4 returns four responses. On an error, the driver
+cancels the pending next transfer by presenting IDLE and stops the
+burst after completing the error response.
+
+The returned Vector includes the errored beat. Callers must inspect
+both its length and error flags. Earlier successful writes are not
+rolled back.
+
+\subsection{Using the Driver}
+The following example belongs inside a ChiselTest test body.
+It assumes \texttt{dut.io.bus} exposes the complementary bus interface
+and uses a responder with valid storage at address zero.
+
+\begin{lstlisting}[language=Scala]
+val p = AhbMasterBfmDriverParams(
+  addrWidth = 32,
+  dataWidth = 32
+)
+
+val driver = new AhbMasterBfmBurstDriver(
+  bus = dut.io.bus,
+  clock = dut.clock,
+  p = p
+)
+
+driver.initialize()
+dut.reset.poke(true.B)
+dut.clock.step(2)
+dut.reset.poke(false.B)
+
+val written = driver.write(
+  address = BigInt(0),
+  data = BigInt(42)
+)
+assert(!written.error)
+
+val read = driver.read(address = BigInt(0))
+assert(!read.error)
+assert(read.data == BigInt(42))
+
+val burst = driver.writeIncr4(
+  address = BigInt(0),
+  data = Seq(BigInt(1), BigInt(2), BigInt(3), BigInt(4))
+)
+assert(burst.length == 4)
+assert(burst.forall(response => !response.error))
+\end{lstlisting}
+
+The reset sequence shown is for the supplied fixtures; adapt it to
+the reset requirements of the hardware being tested.
+
+\subsection{Integration Status}
+Current tests use dedicated storage and stall fixtures. These are not
+crossbar implementations. Integration must reconcile the implemented
+crossbar port names, reset behavior, widths, and acceptance timing
+before system-level results can be claimed.

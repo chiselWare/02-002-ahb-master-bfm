@@ -1,0 +1,42 @@
+% SPDX-FileCopyrightText: 2026 Rocksavage
+% SPDX-License-Identifier: Apache-2.0
+
+\section{Synthesis}
+
+\subsection{Applicability}
+The BFM drivers are Scala software executed by ChiselTest on a computer.
+They are not synthesizable hardware and are not intended for placement
+on the FPGA.
+
+The hardware fixtures used by the tests are simulation infrastructure.
+Synthesizing such a fixture would not synthesize the Scala driver.
+
+\subsection{Area}
+No FPGA utilization, mapped cell area, or gate-count results are claimed
+for the simulation driver. The inherited DFF area values have been
+removed from this guide because they do not characterize the BFM.
+
+\subsection{Clock and Timing Constraints}
+Functional driver tests advance the connected fixture clock in cycles.
+They do not establish a hardware maximum operating frequency.
+
+The inherited DFF generator uses a 5~ns clock constraint. This is an
+example hardware timing target, not a BFM requirement or a verified
+crossbar/FPGA operating frequency.
+
+\subsection{SDC Files}
+The Scala driver itself requires no SDC file.
+Constraints for the eventual crossbar and FPGA demonstration belong
+to those hardware implementations.
+
+Generated files under the inherited
+\texttt{generated/synTestCases} flow still describe the retained DFF
+example. They must not be presented as driver synthesis evidence.
+
+\subsection{Regression Integration}
+The repository retains the template's hardware-oriented Makefile
+targets. Their applicability to a simulation-only deliverable must be
+resolved before claiming a complete BFM release regression.
+
+No complete BFM \texttt{make all} pass, certification, or BFM-specific
+formal proof is claimed by this guide.

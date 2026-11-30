@@ -1,4 +1,4 @@
-Copyright © `[year]` `[Your Name or Organization]`
+Copyright © 2026 Rocksavage Technology, Inc.
 
 
 Apache License

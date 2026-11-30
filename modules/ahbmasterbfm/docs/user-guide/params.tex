@@ -1,0 +1,58 @@
+% SPDX-FileCopyrightText: 2026 Rocksavage
+% SPDX-License-Identifier: Apache-2.0
+
+\section{Parameter Descriptions}
+
+\subsection{Driver Parameters}
+\texttt{AhbMasterBfmDriverParams} configures one simulation master
+interface. Its widths must match the connected hardware.
+Use one driver per master port; address maps belong to the test setup.
+
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{0.18\textwidth}|p{0.08\textwidth}|p{0.10\textwidth}|p{0.21\textwidth}|p{0.26\textwidth}|}
+\hline
+\textbf{Name} & \textbf{Type} & \textbf{Default} &
+\textbf{Supported values} & \textbf{Description}\\ \hline
+\texttt{addrWidth} & Int & 32 & 16 through 32 &
+Address width in bits.\\ \hline
+\texttt{dataWidth} & Int & 32 & 8, 16, or 32 &
+Read/write data width in bits.\\ \hline
+\caption{Simulation-driver parameters}\label{table:params}
+\end{longtable}
+
+Invalid parameter values cause an \texttt{IllegalArgumentException}.
+
+\subsection{Timeout Setting}
+Both driver constructors accept \texttt{timeoutCycles}, an Int with
+default 100 and minimum 1. It bounds consecutive waiting cycles in each
+address-acceptance or data-completion wait loop. It is not a bound on
+the duration of an entire burst.
+
+A timeout raises an \texttt{AssertionError}. Reset the fixture before
+reusing the bus after this exception.
+
+\subsection{Simulation Configurations}
+The companion object's \texttt{simConfigMap} defines:
+
+\begin{longtable}{|p{0.28\textwidth}|p{0.23\textwidth}|p{0.23\textwidth}|}
+\hline
+\textbf{Configuration} & \textbf{Address bits} & \textbf{Data bits}\\ \hline
+default & 32 & 32\\ \hline
+minimum & 16 & 8\\ \hline
+maximum & 32 & 32\\ \hline
+data16 & 32 & 16\\ \hline
+\caption{Driver simulation configurations}
+\end{longtable}
+
+Default equals maximum because the defaults select the largest widths.
+Intermediate address widths are not exhaustively tested.
+
+\subsection{Transaction Arguments}
+Addresses and data are supplied to each operation. They are not fixed
+driver parameters. Addresses must be nonnegative, fit the configured
+address width, and align to \texttt{dataWidth/8} bytes.
+Write values must be nonnegative and fit the configured data width.
+
+INCR4 writes require exactly four data values. The complete burst must
+fit the address space and remain within one 1~KB address region.
+Argument validation occurs before the burst drives the bus.

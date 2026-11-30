@@ -1,0 +1,81 @@
+% SPDX-FileCopyrightText: 2026 Rocksavage
+% SPDX-License-Identifier: Apache-2.0
+
+\section{Simulation}
+
+\subsection{Verified Test Baseline}
+The November 12, 2026 scoped coverage run passed all 46 tests across
+five suites.
+
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{0.51\textwidth}|p{0.10\textwidth}|p{0.23\textwidth}|}
+\hline
+\textbf{Suite} & \textbf{Tests} & \textbf{Focus}\\ \hline
+\texttt{AhbMasterBfmDriverTest} & 8 &
+SINGLE reads/writes, waits, errors, and recovery.\\ \hline
+\texttt{AhbMasterBfmDriverSafetyTest} & 8 &
+Parameters, arguments, and SINGLE timeouts.\\ \hline
+\texttt{AhbMasterBfmStabilityTest} & 4 &
+Address/control and write-data stability.\\ \hline
+\texttt{AhbMasterBfmBurstTest} & 12 &
+Pipelined INCR4 traffic and second-beat write-error cancellation.\\ \hline
+\texttt{AhbMasterBfmBurstSafetyTest} & 14 &
+Invalid bursts, first/last-beat errors, and burst timeouts.\\ \hline
+\caption{Standalone BFM test suites}
+\end{longtable}
+
+The tests use Verilator and dedicated fixtures. A passing result does
+not establish crossbar correctness or exhaustive AHB-Lite compliance.
+
+\subsection{Running the Tests}
+From the repository root inside the development container:
+
+\begin{lstlisting}
+sbt "project core" "testOnly *AhbMasterBfmDriverTest *AhbMasterBfmDriverSafetyTest *AhbMasterBfmStabilityTest *AhbMasterBfmBurstTest *AhbMasterBfmBurstSafetyTest"
+\end{lstlisting}
+
+Formatting and project lint are checked with:
+
+\begin{lstlisting}
+sbt "project core" "Test / scalafmt"
+make lint
+\end{lstlisting}
+
+The inherited DFF simulation suite is separate from the 46 BFM tests
+listed above. The inherited DFF formal suite has been removed.
+
+\subsection{Measured Code Coverage}
+The scoped Scoverage run measured:
+
+\begin{itemize}[noitemsep]
+  \item Statement coverage: 99.46\%.
+  \item Branch coverage: 100.00\%.
+\end{itemize}
+
+The instrumented sources were \texttt{AhbMasterBfmDriver.scala},
+\texttt{AhbMasterBfmDriverParams.scala}, and
+\texttt{AhbMasterBfmBurstDriver.scala}. This includes the bus bundle
+and response class defined in the base-driver file.
+
+The inherited hardware files \texttt{AhbMasterBfm.scala} and
+\texttt{AhbMasterBfmParams.scala} were excluded from that scoped run.
+Test suites and responder fixtures were not included in its coverage
+denominator.
+
+The run used temporary sbt settings to compile and instrument the
+three driver source files from their current test-source directory.
+The unchanged \texttt{make cov} recipe does not automatically reproduce
+this driver-specific measurement.
+
+The generated HTML report is located at:
+
+\begin{lstlisting}
+modules/ahbmasterbfm/generated/scalaCoverage/scoverage-report/index.html
+\end{lstlisting}
+
+These percentages apply to the measured implementation and test run.
+They do not measure missing features, crossbar RTL, or protocol coverage.
+
+\subsection{Remaining Verification}
+Crossbar integration, other burst types, mid-transfer reset, and broader
+transaction combinations remain outside this verified baseline.

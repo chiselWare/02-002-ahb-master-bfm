@@ -1,0 +1,134 @@
+% SPDX-FileCopyrightText: 2026 Rocksavage
+% SPDX-License-Identifier: Apache-2.0
+
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{hyperref}
+
+\geometry{
+  letterpaper,
+  top=25.4mm,
+  bottom=25.4mm,
+  left=25.4mm,
+  right=25.4mm,
+  headheight=28pt
+}
+
+% Preserve the template palette for the included section files.
+\definecolor{soft-sky-blue}{HTML}{B7DAEB}
+\definecolor{orange}{HTML}{FF6633}
+\definecolor{cool-grey}{HTML}{91A1B0}
+\definecolor{black}{HTML}{000000}
+\definecolor{space-blue}{HTML}{003366}
+\definecolor{pigeon-blue}{HTML}{5F8396}
+\definecolor{sage-green}{HTML}{95A077}
+\definecolor{fire-yellow}{HTML}{F9A651}
+\definecolor{apple-red}{HTML}{CC4200}
+\definecolor{crockadile-green}{HTML}{718944}
+\definecolor{slate-grey}{HTML}{607587}
+\definecolor{fog-grey}{HTML}{E5E6E9}
+
+\definecolor{cert-level-0}{HTML}{CC4200}
+\definecolor{cert-level-1}{HTML}{FF6633}
+\definecolor{cert-level-2}{HTML}{F9A651}
+\definecolor{cert-level-3}{HTML}{B7DAEB}
+\definecolor{cert-level-4}{HTML}{5F8396}
+\definecolor{cert-level-5}{HTML}{718944}
+
+\hypersetup{
+  hidelinks,
+  pdftitle={AHB-Lite Master BFM User Guide},
+  pdfauthor={Abdelrahman Salem, Hashir Naved, Nessma Mohdy, Zahwa Fatima}
+}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1pt}
+\renewcommand{\footrulewidth}{1pt}
+\fancyhead[L]{AHB-Lite Master BFM}
+\fancyhead[R]{User Guide}
+\fancyfoot[C]{Rocksavage~\copyright~2026}
+\fancyfoot[R]{Page \thepage}
+\pagenumbering{arabic}
+
+\title{
+  \textbf{AHB-Lite Master BFM\\Product User Guide}\\[12pt]
+  \large Simulation-only Scala Driver\\[8pt]
+  \small
+  \url{https://github.com/chiselWare/02-002-ahb-master-bfm}
+}
+
+\author{
+  Abdelrahman Salem\\
+  Hashir Naved\\
+  Nessma Mohdy\\
+  Zahwa Fatima
+}
+
+\date{Development version 0.1.0\\November 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\textbf{Development status: not certified}
+\end{center}
+
+This guide documents a simulation-only AHB-Lite master driver.
+The implemented scope comprises aligned, full-width SINGLE and
+INCR4 transfers. Verification uses dedicated simulation fixtures;
+integration with the project crossbar has not yet been performed.
+
+The repository retains hardware examples inherited from the DFF
+template. Those examples are separate from the simulation driver.
+The inherited DFF formal tests have been removed. No BFM synthesis
+or formal-verification results are claimed.
+
+\newpage
+\tableofcontents
+\newpage
+
+\section*{Version History}
+\addcontentsline{toc}{section}{Version History}
+
+\begin{longtable}{|p{0.14\textwidth}|p{0.20\textwidth}|p{0.53\textwidth}|}
+\hline
+\textbf{Version} & \textbf{Date} & \textbf{Description}\\
+\hline
+0.1.0 & November 12, 2026 &
+Initial development documentation for SINGLE and INCR4 simulation
+drivers, validation, wait-state handling, error termination,
+timeouts, and fixture-based verification.\\
+\hline
+\end{longtable}
+
+\include{errata}
+\include{ports}
+\include{params}
+\include{tops}
+\include{sim}
+\include{syn}
+
+\end{document}

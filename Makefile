@@ -1,7 +1,7 @@
 # -- Core Configuration ------------------------------------------------------
-ORG_ID := "00"
-TEAM_ID := "000"
-CORE_NAME := "Dff"
+ORG_ID := "02"
+TEAM_ID := "002"
+CORE_NAME := "AhbMasterBfm"
 IPF_PARAMS := "width=8"
 # -- End Core Configuration -- do not modify below this line ------------------
 
