@@ -64,7 +64,7 @@ class AhbMasterBfmDriverSafetyTest extends AnyFlatSpec
 
     it should "reject invalid arguments before advancing the clock" in {
       test(
-        new AhbMasterBfmDriverHarness(
+        new AhbMasterBfmResponder(
           p = p,
           waitCycles = 0
         )

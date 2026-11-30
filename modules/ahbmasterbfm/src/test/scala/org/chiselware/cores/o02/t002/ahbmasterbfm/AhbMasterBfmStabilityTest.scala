@@ -24,7 +24,7 @@ class AhbMasterBfmStabilityHarness(p: AhbMasterBfmDriverParams)
   })
 
   private val responder = Module(
-    new AhbMasterBfmDriverHarness(
+    new AhbMasterBfmResponder(
       p = p,
       waitCycles = 3
     )
